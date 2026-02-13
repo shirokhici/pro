@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canlite unblocked free web proxy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Access CanLite for a secure, free web proxy. Enjoy fast, anonymous access to popular websites, bypassing restrictions safely on any network.">
+  <link rel="icon" href="/logo.svg">
+  <link rel="canonical" href="https://canlite.org">
+  <script defer src="/uv/uv.bundle.js"></script>
+  <script defer src="/uv/uv.config.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.jsx"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Canonical setup
+      const canonical = document.querySelector("link[rel='canonical']");
+      if (canonical) {
+        canonical.href = `https://canlite.org${location.pathname}${location.search}`;
+      }
+
+      // Verify proxy script loaded
+      if (!Array.from(document.scripts).some(s => s.src.includes('uv.bundle.js'))) {
+        alert('Script not imported, proxy will not work.');
+      }
+    });
+
+    window.onload = () => {
+      navigator.serviceWorker.register("/uv/sw.js", {
+        scope: window.__uv$config?.prefix || "/uv/"
+      }).catch(err => console.error("Service worker registration failed:", err));
+    };
+  </script>
+</body>
+</html>
